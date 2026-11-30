@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
-import { achievements, certifications, profile, projects, type ProfileId } from '../data/portfolio';
+import { profile } from '../data/portfolio';
 import { useFinePointer } from '../hooks/useMedia';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 import { EASE, Magnetic, Particles } from './fx';
@@ -12,7 +12,7 @@ const item = {
   show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.9, ease: EASE } },
 };
 
-export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => void; onResume: () => void; profileId: ProfileId }) {
+export default function Hero({ onPlay }: { onPlay: () => void }) {
   const ref = useRef<HTMLElement>(null);
   const fine = useFinePointer();
   const { scrollTo } = useSmoothScroll();
@@ -36,17 +36,10 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
   const chipY = useTransform(py, [-1, 1], [12, -12]);
   const glowX = useTransform(px, [-1, 1], ['-6%', '6%']);
 
-  const meta = [
-    '2022 – 2026',
-    'BS Computer Science',
-    `${projects.length} Projects`,
-    `${certifications.length} Certifications`,
-  ];
-
   const floating = [
-    { text: 'Fresh Graduate', sub: 'BS Computer Science', pos: 'left-[2%] top-[30%]', depth: 1 },
-    { text: 'Product', sub: achievements[0].org, pos: 'right-[0%] top-[18%]', depth: -1 },
-    { text: 'Python · JavaScript', sub: 'Primary languages', pos: 'right-[4%] bottom-[24%]', depth: 0.6 },
+    { text: '3+ Live Client Sites', sub: 'PRODUCTION DELIVERED', pos: 'right-0 bottom-[3%]', depth: -1 },
+    { text: 'Full-Stack & Cloud', sub: 'WEB • DEVOPS • ADS', pos: 'left-1/2 bottom-[10%] -translate-x-1/2', depth: 1 },
+    { text: 'Siteloom Studio', sub: 'LAHORE • GLOBAL CLIENTS', pos: 'left-0 bottom-[3%]', depth: 0.6 },
   ];
 
   return (
@@ -74,25 +67,24 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
 
       {/* portrait */}
       <motion.div
-        className="absolute inset-x-0 top-12 z-[2] flex h-[64svh] items-end justify-center sm:h-[70svh] lg:bottom-0 lg:left-auto lg:right-[3vw] lg:top-20 lg:h-auto lg:w-[54vw] xl:right-[6vw] xl:w-[48vw]"
+        className="absolute inset-x-0 top-[8svh] z-10 mx-auto flex w-[min(calc(100vw-2rem),420px)] justify-center md:max-w-[480px] lg:inset-y-0 lg:left-auto lg:right-[2vw] lg:my-auto lg:mx-0 lg:w-[min(42vw,480px)] lg:items-center xl:right-[3vw] xl:w-[min(42vw,560px)] xl:max-w-[560px]"
         style={{ y: imgY, scale: imgScale, opacity: fade }}
       >
         <motion.div
-          className="relative h-full w-full lg:h-[86vh]"
+          className="relative w-full"
           style={{ rotateY: imgRotY, rotateX: imgRotX, x: imgShiftX, transformPerspective: 1200 }}
           initial={{ clipPath: 'inset(100% -30% -10% -30%)', opacity: 0 }}
           animate={{ clipPath: 'inset(-30% -30% -10% -30%)', opacity: 1 }}
           transition={{ duration: 1.6, ease: EASE, delay: 0.1 }}
         >
           {/* rim light ring */}
-          <div aria-hidden className="absolute bottom-[8%] left-1/2 h-[78%] w-[78%] -translate-x-1/2 rounded-full border border-crimson-2/20 shadow-[0_0_120px_rgba(229,19,43,0.35),inset_0_0_80px_rgba(229,19,43,0.18)]" />
+          <div aria-hidden className="absolute bottom-[8%] left-1/2 h-[68%] w-[90%] -translate-x-1/2 rounded-full border border-crimson-2/20 shadow-[0_0_120px_rgba(229,19,43,0.25),inset_0_0_80px_rgba(229,19,43,0.12)]" />
           <img
             src={profile.portrait.src}
             srcSet={profile.portrait.srcSet}
-            sizes="(max-width: 1024px) 100vw, 54vw"
+            sizes="(max-width: 640px) 100vw, (max-width: 1023px) 480px, 560px"
             alt={profile.portrait.alt}
-
-            className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] [mask-image:linear-gradient(to_bottom,black_62%,transparent_97%)]"
+            className="relative block h-auto w-full max-w-[420px] object-contain object-bottom drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] [mask-image:linear-gradient(to_bottom,black_78%,transparent_100%)] md:max-w-[480px] xl:max-w-[560px]"
           />
           {/* crimson rim light on the image edge */}
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_80%_30%,rgba(255,61,90,0.16),transparent_70%)] mix-blend-screen" />
@@ -128,8 +120,7 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
         </motion.p>
 
         <motion.div variants={item} className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-medium text-mist">
-          <span className="rounded border border-white/25 px-1.5 py-px text-[10px] font-bold tracking-wider text-bone">CS</span>
-          {meta.map((m, i) => (
+          {['Web Engineering', 'Cloud & DevOps', 'Digital Growth'].map((m, i) => (
             <span key={m} className="flex items-center gap-3">
               {i > 0 && <span className="h-1 w-1 rounded-full bg-smoke" />}
               {m}
@@ -153,23 +144,17 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
               onClick={onPlay}
               className="flex min-h-12 items-center gap-3 rounded-md bg-bone px-6 py-3 text-[15px] font-bold text-ink transition hover:bg-white sm:px-8"
             >
-              <span className="text-lg">▶</span> Play Intro
+              <span className="text-lg">▶</span> Our Process
             </button>
           </Magnetic>
           <Magnetic>
-            {profileId === 'recruiter' ? (
-              <button type="button" onClick={onResume} className="glass flex min-h-12 items-center gap-3 rounded-md px-6 py-3 text-[15px] font-semibold text-bone transition hover:bg-white/15 sm:px-8">
-                <span className="text-lg">⤓</span> View Resume
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => scrollTo('#originals')}
-                className="glass flex min-h-12 items-center gap-3 rounded-md px-6 py-3 text-[15px] font-semibold text-bone transition hover:bg-white/15 sm:px-8"
-              >
-                <span className="text-xl leading-none">＋</span> My Work
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => scrollTo('#originals')}
+              className="glass flex min-h-12 items-center gap-3 rounded-md px-6 py-3 text-[15px] font-semibold text-bone transition hover:bg-white/15 sm:px-8"
+            >
+              <span className="text-xl leading-none">＋</span> Client Work
+            </button>
           </Magnetic>
           <button
             type="button"
@@ -194,7 +179,7 @@ function FloatChip({ text, sub, pos, depth, index, mx, my }: { text: string; sub
   const y = useTransform(my, (n: number) => n * depth);
   return (
     <motion.div
-      className={`glass absolute hidden rounded-xl px-4 py-2.5 md:block ${pos}`}
+      className={`glass absolute hidden rounded-xl px-4 py-2.5 lg:block ${pos}`}
       style={{ x, y }}
       initial={{ opacity: 0, filter: 'blur(6px)' }}
       animate={{ opacity: 1, filter: 'blur(0px)' }}

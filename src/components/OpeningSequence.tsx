@@ -6,12 +6,12 @@ import { EASE, Magnetic } from './fx';
 
 /**
  * The signature moment:
- * black → studio card → name → THE SERIES → portrait reveal → role → ▶ PLAY
+ * black → studio card → name → DIGITAL STUDIO → portrait reveal → services → ▶ enter
  */
 const TIMELINE = [
   { at: 300, beat: 1 }, // studio card
   { at: 1900, beat: 2 }, // name
-  { at: 2700, beat: 3 }, // THE SERIES
+  { at: 2700, beat: 3 }, // DIGITAL STUDIO
   { at: 3400, beat: 4 }, // portrait
   { at: 4300, beat: 5 }, // role
   { at: 5000, beat: 6 }, // play button
@@ -82,7 +82,7 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
 
       {/* portrait */}
       <motion.div
-        className="absolute inset-x-0 bottom-0 z-0 mx-auto flex h-[68vh] max-w-[900px] items-end justify-center"
+        className="absolute inset-x-0 bottom-0 z-0 mx-auto flex max-h-[68vh] w-full max-w-[1100px] items-end justify-center"
         initial={{ opacity: 0, scale: 1.12, filter: 'blur(18px) brightness(0.3)' }}
         animate={beat >= 4 ? { opacity: 1, scale: 1, filter: 'blur(0px) brightness(1)' } : {}}
         transition={{ duration: 1.6, ease: EASE }}
@@ -92,8 +92,7 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
           srcSet={profile.portrait.srcSet}
           sizes="(max-width: 768px) 100vw, 900px"
           alt={profile.portrait.alt}
-          className="h-full w-auto max-w-none object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_55%,transparent_98%)]"
-
+          className="block h-auto max-h-[68vh] w-full object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_78%,transparent_100%)]"
         />
       </motion.div>
       <div aria-hidden className="absolute inset-0 z-[1] bg-[radial-gradient(70%_60%_at_50%_40%,transparent_30%,rgba(0,0,0,0.85)_100%)]" />
@@ -138,7 +137,7 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
               tabIndex={beat >= 6 ? 0 : -1}
               className="group flex items-center gap-3 rounded-full bg-bone px-9 py-4 font-sans text-base font-bold tracking-wide text-ink shadow-[0_0_60px_rgba(229,19,43,0.45)] transition hover:bg-white"
             >
-              <span className="text-lg transition-transform group-hover:scale-125">▶</span> PLAY
+              <span className="text-lg transition-transform group-hover:scale-125">▶</span> EXPLORE STUDIO
             </button>
           </Magnetic>
         </motion.div>

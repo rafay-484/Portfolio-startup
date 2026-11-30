@@ -8,8 +8,7 @@ import { EASE } from './fx';
 const SLIDE_MS = 3600;
 
 /**
- * "▶ Play Intro": darken → zoom into the portrait → a full-screen highlight reel
- * built only from resume facts → fade back to the portfolio.
+ * The studio process intro: darken → zoom → delivery stages → back to the site.
  */
 export default function PlayIntro({ onClose }: { onClose: () => void }) {
   useScrollLock(true);
@@ -90,7 +89,7 @@ export default function PlayIntro({ onClose }: { onClose: () => void }) {
       transition={{ duration: 0.6 }}
       role="dialog"
       aria-modal="true"
-      aria-label="Intro highlight reel"
+      aria-label="Siteloom delivery process"
     >
       {/* Zoom into the portrait */}
       <motion.div
@@ -174,7 +173,7 @@ export default function PlayIntro({ onClose }: { onClose: () => void }) {
           )}
           {phase === 'end' && (
             <motion.div key="end" initial={{ opacity: 0, letterSpacing: '0.6em' }} animate={{ opacity: 1, letterSpacing: '0.2em' }} transition={{ duration: 1.2, ease: EASE }}>
-              <p className="font-display text-5xl text-bone sm:text-7xl">NOW STREAMING</p>
+              <p className="font-display text-5xl text-bone sm:text-7xl">BUILT TO GROW</p>
               <p className="mt-3 text-xs font-semibold tracking-[0.4em] text-mist">{profile.displayName.toUpperCase()}</p>
             </motion.div>
           )}

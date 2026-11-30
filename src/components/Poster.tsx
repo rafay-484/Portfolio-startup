@@ -93,14 +93,14 @@ export function ProjectArt({ project, className = '' }: { project: Project; clas
   );
 }
 
-/** Small fictional platform mark used in the nav and on cards. */
+/** Siteloom studio mark used in the nav and on cards. */
 export function SeriesMark({ className = '' }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-1.5 ${className}`}>
       <svg viewBox="0 0 24 32" className="h-[1.1em] w-auto" aria-hidden>
-        <path d="M4 28 12 4 20 28 M7 19 H17" fill="none" stroke="#E50914" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M5 28V4h8a6 6 0 0 1 0 12H5m8 0a6 6 0 0 1 0 12H5" fill="none" stroke="#E50914" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span className="font-sans text-[0.62em] font-bold tracking-[0.36em] text-mist">SERIES</span>
+      <span className="font-sans text-[0.62em] font-bold tracking-[0.2em] text-mist">SITELOOM</span>
     </span>
   );
 }

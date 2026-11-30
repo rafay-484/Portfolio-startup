@@ -32,8 +32,17 @@ for (const w of [1100, 720, 420]) {
   await sharp(cutout).resize({ width: w }).webp({ quality: 86, alphaQuality: 90 }).toFile(`${OUT}/portrait-${w}.webp`);
 }
 
+await sharp(cutout)
+  .extract({ left: 15, top: 0, width: 700, height: 700 })
+  .webp({ quality: 86, alphaQuality: 90 })
+  .toFile(`${OUT}/cofounder-atif.webp`);
+await sharp(cutout)
+  .extract({ left: 760, top: 0, width: 650, height: 650 })
+  .webp({ quality: 86, alphaQuality: 90 })
+  .toFile(`${OUT}/cofounder-rafay.webp`);
+
 // Social share image (1200x630) on a dark backdrop
-const portrait = await sharp(cutout).resize({ height: 600 }).png().toBuffer();
+const portrait = await sharp(cutout).resize({ width: 570 }).png().toBuffer();
 await sharp({ create: { width: 1200, height: 630, channels: 4, background: '#07070a' } })
   .composite([
     {
@@ -45,9 +54,9 @@ await sharp({ create: { width: 1200, height: 630, channels: 4, background: '#070
     { input: portrait, gravity: 'southeast' },
     {
       input: Buffer.from(`<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
-        <text x="72" y="300" font-family="Impact, 'Arial Narrow', sans-serif" font-size="128" fill="#f4f1ec" letter-spacing="4">ATIF IMRAN</text>
-        <text x="78" y="352" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="26" fill="#ff3d5a" letter-spacing="16">THE SERIES</text>
-        <text x="78" y="420" font-family="Helvetica, Arial, sans-serif" font-weight="600" font-size="18" fill="#a7a6ad" letter-spacing="5">SOFTWARE ENGINEER • BACKEND • CLOUD &amp; AI</text>
+        <text x="72" y="300" font-family="Impact, 'Arial Narrow', sans-serif" font-size="128" fill="#f4f1ec" letter-spacing="4">SITELOOM</text>
+        <text x="78" y="352" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="24" fill="#ff3d5a" letter-spacing="10">DIGITAL STUDIO</text>
+        <text x="78" y="420" font-family="Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#a7a6ad" letter-spacing="2">WEB ENGINEERING • CLOUD &amp; DEVOPS • DIGITAL GROWTH</text>
       </svg>`),
     },
   ])

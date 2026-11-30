@@ -67,7 +67,7 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
             </button>
             <div className="absolute inset-x-0 bottom-0 px-5 pb-6 sm:px-10">
               <motion.p className="mb-2 flex items-center gap-2 text-[11px] font-bold tracking-[0.34em] text-bone/80" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>
-                <span className="font-display text-xl tracking-normal text-crimson-2">A</span> ORIGINAL
+                <span className="font-display text-xl tracking-normal text-crimson-2">B</span> SITELOOM · CLIENT WORK
               </motion.p>
               <motion.h2
                 id={`title-${project.id}-modal`}
@@ -85,66 +85,27 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
               <span className="font-semibold text-[#46e3a8]">{project.year}</span>
               <span className="h-1 w-1 rounded-full bg-smoke" />
               <span>{project.genre}</span>
+              <span className="h-1 w-1 rounded-full bg-smoke" />
+              <span>{project.client}</span>
             </motion.div>
 
             <motion.p variants={block} className="mt-4 max-w-3xl text-lg leading-relaxed text-bone sm:text-xl">
               {project.logline}
             </motion.p>
 
-            {(project.github || project.liveUrl || project.additionalRepoLinks?.length || project.additionalLiveUrls?.length) && (
+            {project.liveUrl && (
               <motion.div variants={block} className="mt-6 flex flex-wrap gap-3">
-                {project.github && (
-                  <Magnetic>
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      data-cursor="link"
-                      className="flex min-h-12 items-center gap-2 rounded-md bg-bone px-6 text-[15px] font-bold text-ink transition hover:bg-white"
-                    >
-                      GitHub ↗
-                    </a>
-                  </Magnetic>
-                )}
-                {project.additionalRepoLinks?.map((repo) => (
-                  <Magnetic key={repo.url}>
-                    <a
-                      href={repo.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      data-cursor="link"
-                      className="flex min-h-12 items-center gap-2 rounded-md border border-white/25 bg-black/30 px-6 text-[15px] font-semibold text-bone backdrop-blur transition hover:border-bone"
-                    >
-                      {repo.label} ↗
-                    </a>
-                  </Magnetic>
-                ))}
-                {project.liveUrl && (
-                  <Magnetic>
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      data-cursor="link"
-                      className="flex min-h-12 items-center gap-2 rounded-md border border-white/25 bg-black/30 px-6 text-[15px] font-semibold text-bone backdrop-blur transition hover:border-bone"
-                    >
-                      Live Site ↗
-                    </a>
-                  </Magnetic>
-                )}
-                {project.additionalLiveUrls?.map((site) => (
-                  <Magnetic key={site.url}>
-                    <a
-                      href={site.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      data-cursor="link"
-                      className="flex min-h-12 items-center gap-2 rounded-md border border-white/25 bg-black/30 px-6 text-[15px] font-semibold text-bone backdrop-blur transition hover:border-bone"
-                    >
-                      {site.label} ↗
-                    </a>
-                  </Magnetic>
-                ))}
+                <Magnetic>
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-cursor="link"
+                    className="flex min-h-12 items-center gap-2 rounded-md bg-bone px-6 text-[15px] font-bold text-ink transition hover:bg-white"
+                  >
+                    Live Site ↗
+                  </a>
+                </Magnetic>
               </motion.div>
             )}
 
@@ -173,7 +134,7 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
 
             <div className="mt-12 grid gap-10 lg:grid-cols-[3fr_2fr]">
               <motion.section variants={block}>
-                <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">My Contribution</h3>
+                <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">Delivery Highlights</h3>
                 <ul className="space-y-4">
                   {project.build.map((b) => (
                     <li key={b} className="flex gap-3 text-[15px] leading-relaxed text-bone/85">
@@ -210,7 +171,7 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
 
             {/* more like this */}
             <motion.section variants={block} className="mt-14 border-t border-white/10 pt-8">
-              <h3 className="mb-4 font-sans text-lg font-semibold text-bone">More Originals</h3>
+              <h3 className="mb-4 font-sans text-lg font-semibold text-bone">More Client Work</h3>
               <div className="grid gap-4 sm:grid-cols-2">
                 {more.map((p) => (
                   <button
