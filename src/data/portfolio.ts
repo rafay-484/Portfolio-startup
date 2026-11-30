@@ -1,13 +1,13 @@
-/** Central content for Siteloom, a web engineering, cloud, and digital growth studio. */
+/** Central content for DACTEAM, a web engineering, cloud, and digital growth studio. */
 
 export type Palette = { from: string; via: string; to: string; accent: string };
 
 export const profile = {
-  fullName: 'Siteloom',
-  displayName: 'Siteloom',
-  firstName: 'SITELOOM',
+  fullName: 'DACTEAM',
+  displayName: 'DACTEAM',
+  firstName: 'DACTEAM',
   seriesTag: 'DIGITAL STUDIO',
-  originalLabel: 'A SITELOOM ORIGINAL',
+  originalLabel: 'A DACTEAM ORIGINAL',
   role: 'Web Engineering • Cloud Infrastructure • Digital Growth',
   tagline: ['Web Engineering', 'Cloud & DevOps', 'Digital Growth'],
   intro:
@@ -21,7 +21,7 @@ export const profile = {
   portrait: {
     src: '/assets/portrait-720.webp',
     srcSet: '/assets/portrait-420.webp 420w, /assets/portrait-720.webp 720w, /assets/portrait-1100.webp 1100w',
-    alt: 'Siteloom co-founders M. Atif Imran and Rafay Ahmad',
+    alt: 'DACTEAM co-founders M. Atif Imran and Rafay Ahmad',
   },
 };
 
@@ -41,7 +41,7 @@ export const founders: Founder[] = [
     focus:
       'Custom responsive web development, Python and Node.js APIs, UI/UX engineering, and Google Ads growth campaigns.',
     image: '/assets/cofounder-atif.webp',
-    imageAlt: 'M. Atif Imran, Siteloom co-founder',
+    imageAlt: 'M. Atif Imran, DACTEAM co-founder',
     links: [
       { label: 'GitHub', url: 'https://github.com/helloatif' },
       { label: 'LinkedIn', url: 'https://www.linkedin.com/in/atif-imran-531326286/' },
@@ -53,7 +53,7 @@ export const founders: Founder[] = [
     focus:
       'Linux administration, Docker and Kubernetes, Terraform on AWS and Azure, CI/CD, and Prometheus/Grafana monitoring.',
     image: '/assets/cofounder-rafay.webp',
-    imageAlt: 'Rafay Ahmad, Siteloom co-founder',
+    imageAlt: 'Rafay Ahmad, DACTEAM co-founder',
     links: [
       { label: 'GitHub', url: 'https://github.com/rafay-484' },
       { label: 'LinkedIn', url: 'https://www.linkedin.com/in/rafay-ahmad-devops' },

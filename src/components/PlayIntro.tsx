@@ -89,7 +89,7 @@ export default function PlayIntro({ onClose }: { onClose: () => void }) {
       transition={{ duration: 0.6 }}
       role="dialog"
       aria-modal="true"
-      aria-label="Siteloom delivery process"
+      aria-label="DACTEAM delivery process"
     >
       {/* Zoom into the portrait */}
       <motion.div

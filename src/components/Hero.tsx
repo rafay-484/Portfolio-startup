@@ -39,7 +39,7 @@ export default function Hero({ onPlay }: { onPlay: () => void }) {
   const floating = [
     { text: '3+ Live Client Sites', sub: 'PRODUCTION DELIVERED', pos: 'right-0 bottom-[3%]', depth: -1 },
     { text: 'Full-Stack & Cloud', sub: 'WEB • DEVOPS • ADS', pos: 'left-1/2 bottom-[10%] -translate-x-1/2', depth: 1 },
-    { text: 'Siteloom Studio', sub: 'LAHORE • GLOBAL CLIENTS', pos: 'left-0 bottom-[3%]', depth: 0.6 },
+    { text: 'DACTEAM Studio', sub: 'LAHORE • GLOBAL CLIENTS', pos: 'left-0 bottom-[3%]', depth: 0.6 },
   ];
 
   return (

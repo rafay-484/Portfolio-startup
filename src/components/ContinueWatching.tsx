@@ -20,7 +20,7 @@ export default function ContinueWatching({ order }: { order: SectionId[] }) {
   return (
     <section aria-labelledby="continue-title" className="relative z-10 -mt-10 pb-10 sm:-mt-16">
       <div className="gutter mb-4 flex items-end justify-between">
-        <RevealText as="h2" text="Explore Siteloom" className="font-sans text-lg font-semibold tracking-tight text-bone sm:text-2xl" />
+        <RevealText as="h2" text="Explore DACTEAM" className="font-sans text-lg font-semibold tracking-tight text-bone sm:text-2xl" />
         <span className="hidden text-xs text-smoke sm:block">Explore our studio, process, projects, and capabilities</span>
       </div>
       <div className="group/rail relative">

@@ -1,8 +1,8 @@
-# Siteloom — Digital Studio
+# DACTEAM — Digital Studio
 
-The official site for Siteloom, a web engineering, cloud infrastructure, and digital growth studio co-founded by M. Atif Imran and Rafay Ahmad. The site keeps its cinematic, streaming-inspired dark/red visual system while presenting the studio's founders, delivery process, capabilities, and three featured client projects.
+The official site for DACTEAM, a web engineering, cloud infrastructure, and digital growth studio co-founded by M. Atif Imran and Rafay Ahmad. The site keeps its cinematic, streaming-inspired dark/red visual system while presenting the studio's founders, delivery process, capabilities, and three featured client projects.
 
-> Siteloom is an independent studio. The streaming-inspired presentation is an original design and is not affiliated with any streaming service.
+> DACTEAM is an independent studio. The streaming-inspired presentation is an original design and is not affiliated with any streaming service.
 
 ## Run locally
 
