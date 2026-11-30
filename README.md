@@ -1,6 +1,6 @@
-# SUSHMITA — THE SERIES
+# ATIF IMRAN — THE SERIES
 
-A cinematic, streaming-inspired portfolio for **Sushmita Dasari**: Full-Stack Developer and B.Tech AI & ML student.
+A cinematic, streaming-inspired portfolio for **M. Atif Imran**: Software Engineer focused on backend systems, cloud, and applied AI.
 Every section is an episode, every project is an Original, and the whole site plays like a series.
 
 > A personal portfolio with a fictional streaming-platform look. It is not affiliated with Netflix or any other streaming service and uses none of their logos.
@@ -27,12 +27,12 @@ The static site is written to `dist/` and can be deployed as-is to Vercel, Netli
 
 ## Updating the content
 
-**All content lives in one file: [`src/data/portfolio.ts`](src/data/portfolio.ts).** It was generated from the resume, and every component reads from it.
+**Most portfolio content lives in one file: [`src/data/portfolio.ts`](src/data/portfolio.ts).** Components read the profile, education, experience, projects, skills, achievements, and certifications from it.
 
 | To change… | Edit |
 | --- | --- |
 | Name, intro, email, LinkedIn, GitHub | `profile` |
-| A project, or a new one | `projects` (add an object; it appears in Originals, the overlay, the resume sheet and the counts) |
+| A project, or a new one | `projects` (add an object; it appears in Projects, the overlay, the resume sheet and the counts) |
 | Achievements / certifications | `achievements`, `certifications` |
 | Skills and their "where it's used" notes | `skillCategories`, `skillEvidence` |
 | Seasons and episodes (My Journey) | `seasons` |
@@ -41,9 +41,9 @@ The static site is written to `dist/` and can be deployed as-is to Vercel, Netli
 | Profile order (Recruiter / Developer / Creative) | `viewerProfiles` |
 | Opening studio card text | `profile.originalLabel` |
 
-**Resume:** replace `public/assets/Sushmita_Dasari_Resume.pdf`.
+**Resume:** replace `public/assets/Atif_Imran_Resume.pdf`. The download name is configured with `profile.resumeDownloadName`.
 
-**Photo:** replace `pic1.jpeg` (high-res photo) and `pic.png` (background-removed cutout with the same framing), then run:
+**Profile photos:** replace `pic1.jpeg` (high-res photo) and `pic.png` (background-removed cutout with the same framing), then run:
 
 ```bash
 npm run images
@@ -58,7 +58,7 @@ src/
   data/portfolio.ts        ← single source of truth (from the resume)
   App.tsx                  ← stages: opening → profile select → home; overlays
   components/
-    OpeningSequence        ← black → studio card → SUSHMITA → THE SERIES → portrait → ▶ PLAY
+    OpeningSequence        ← black → studio card → name → THE SERIES → portrait → ▶ PLAY
     ProfileSelector        ← "Who's watching?" (changes section order only)
     Navbar                 ← hide-on-scroll nav, profile switcher, mobile menu
     Hero                   ← billboard: parallax portrait, particles, light streaks, floating chips
@@ -66,7 +66,7 @@ src/
     ContinueWatching       ← cards with real "watched" progress bars
     About                  ← The Pilot
     Seasons / EpisodeCard  ← My Journey as seasons and episodes
-    Originals / ProjectCard← pinned horizontal sequence on desktop, swipe rail on touch
+    Originals / ProjectCard← pinned horizontal project sequence on desktop, swipe rail on touch
     ProjectModal           ← full-screen project overlay with a shared-element transition
     TopPicks               ← Top 10-style row
     Skills                 ← skill genres; each card shows where the skill appears

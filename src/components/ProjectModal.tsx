@@ -67,7 +67,7 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
             </button>
             <div className="absolute inset-x-0 bottom-0 px-5 pb-6 sm:px-10">
               <motion.p className="mb-2 flex items-center gap-2 text-[11px] font-bold tracking-[0.34em] text-bone/80" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>
-                <span className="font-display text-xl tracking-normal text-crimson-2">S</span> ORIGINAL
+                <span className="font-display text-xl tracking-normal text-crimson-2">A</span> ORIGINAL
               </motion.p>
               <motion.h2
                 id={`title-${project.id}-modal`}
@@ -91,23 +91,65 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
               {project.logline}
             </motion.p>
 
-            {project.github && (
+            {(project.github || project.liveUrl || project.additionalRepoLinks?.length || project.additionalLiveUrls?.length) && (
               <motion.div variants={block} className="mt-6 flex flex-wrap gap-3">
-                <Magnetic>
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    data-cursor="link"
-                    className="flex min-h-12 items-center gap-2 rounded-md bg-bone px-6 text-[15px] font-bold text-ink transition hover:bg-white"
-                  >
-                    GitHub ↗
-                  </a>
-                </Magnetic>
+                {project.github && (
+                  <Magnetic>
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      data-cursor="link"
+                      className="flex min-h-12 items-center gap-2 rounded-md bg-bone px-6 text-[15px] font-bold text-ink transition hover:bg-white"
+                    >
+                      GitHub ↗
+                    </a>
+                  </Magnetic>
+                )}
+                {project.additionalRepoLinks?.map((repo) => (
+                  <Magnetic key={repo.url}>
+                    <a
+                      href={repo.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      data-cursor="link"
+                      className="flex min-h-12 items-center gap-2 rounded-md border border-white/25 bg-black/30 px-6 text-[15px] font-semibold text-bone backdrop-blur transition hover:border-bone"
+                    >
+                      {repo.label} ↗
+                    </a>
+                  </Magnetic>
+                ))}
+                {project.liveUrl && (
+                  <Magnetic>
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      data-cursor="link"
+                      className="flex min-h-12 items-center gap-2 rounded-md border border-white/25 bg-black/30 px-6 text-[15px] font-semibold text-bone backdrop-blur transition hover:border-bone"
+                    >
+                      Live Site ↗
+                    </a>
+                  </Magnetic>
+                )}
+                {project.additionalLiveUrls?.map((site) => (
+                  <Magnetic key={site.url}>
+                    <a
+                      href={site.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      data-cursor="link"
+                      className="flex min-h-12 items-center gap-2 rounded-md border border-white/25 bg-black/30 px-6 text-[15px] font-semibold text-bone backdrop-blur transition hover:border-bone"
+                    >
+                      {site.label} ↗
+                    </a>
+                  </Magnetic>
+                ))}
               </motion.div>
             )}
 
             {/* impact */}
+            {project.metrics.length > 0 && (
             <motion.section variants={block} className="mt-12">
               <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-crimson-2">Result / Impact</h3>
               <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-3 lg:grid-cols-5">
@@ -127,6 +169,7 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
                 ))}
               </div>
             </motion.section>
+            )}
 
             <div className="mt-12 grid gap-10 lg:grid-cols-[3fr_2fr]">
               <motion.section variants={block}>

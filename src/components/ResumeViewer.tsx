@@ -22,7 +22,7 @@ export default function ResumeSection({ onView }: { onView: () => void }) {
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="font-serif text-3xl italic leading-tight text-bone">Every episode, on one page.</p>
           <p className="mt-3 text-sm leading-relaxed text-mist">
-            Education, training, projects, achievements and {certifications.length} certifications — view it here or take a copy with you.
+            Education, experience, projects, achievements, and {certifications.length} certifications — view or download the resume.
           </p>
           <div className="mt-6 flex flex-col gap-3">
             <Magnetic className="w-full">
@@ -38,7 +38,7 @@ export default function ResumeSection({ onView }: { onView: () => void }) {
             <Magnetic className="w-full">
               <a
                 href={profile.resumePdf}
-                download="Sushmita_Dasari_Resume.pdf"
+                download={profile.resumeDownloadName}
                 data-cursor="link"
                 className="glass flex min-h-12 w-full items-center justify-center gap-2 rounded-md px-6 text-[15px] font-semibold text-bone transition hover:bg-white/15"
               >
@@ -69,7 +69,7 @@ function CollapsibleSheet() {
   const [open, setOpen] = useState(false);
   return (
     <div className="relative">
-      <div className={`overflow-hidden transition-[max-height] duration-700 ease-[var(--ease-cine)] md:max-h-none ${open ? 'max-h-[4000px]' : 'max-h-[560px]'}`}>
+      <div className={`overflow-hidden transition-[max-height] duration-700 ease-[var(--ease-cine)] md:max-h-none ${open ? 'max-h-[10000px]' : 'max-h-[560px]'}`}>
         <ResumeSheet />
       </div>
       {!open && (
@@ -100,12 +100,19 @@ export function ResumeSheet() {
           <a href={`mailto:${profile.email}`} className="block hover:text-bone">
             {profile.email}
           </a>
+          <a href={`tel:${profile.phone.replace(/\s/g, '')}`} className="block hover:text-bone">
+            {profile.phone}
+          </a>
           <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="hover:text-bone">
             LinkedIn ↗
           </a>
           {' · '}
           <a href={profile.links.github} target="_blank" rel="noreferrer" className="hover:text-bone">
             GitHub ↗
+          </a>
+          {' · '}
+          <a href={profile.links.whatsapp} target="_blank" rel="noreferrer" className="hover:text-bone">
+            WhatsApp ↗
           </a>
         </div>
       </header>
@@ -136,6 +143,14 @@ export function ResumeSheet() {
                 </p>
                 <p className="text-xs text-smoke">{x.period}</p>
               </div>
+              <p className="mt-1 flex flex-wrap gap-x-3 text-xs text-smoke">
+                <span>{x.place}</span>
+                {x.liveUrl && (
+                  <a href={x.liveUrl} target="_blank" rel="noreferrer" className="text-bone underline decoration-white/30 underline-offset-2 hover:decoration-bone">
+                    Live site ↗
+                  </a>
+                )}
+              </p>
               <ul className="mt-2 space-y-1.5">
                 {x.points.map((p) => (
                   <li key={p} className="flex gap-2 text-xs leading-relaxed text-mist">
